@@ -1,0 +1,28 @@
+{
+  "name": "file-unlock-info",
+  "version": "1.0.0",
+  "description": "CLI tool to show what's blocking file/folder deletion across all OS",
+  "main": "index.js",
+  "bin": {
+    "unlock-info": "./cli.js",
+    "whatsopen": "./cli.js"
+  },
+  "scripts": {
+    "test": "node test.js",
+    "install-global": "npm install -g .",
+    "link": "npm link"
+  },
+  "keywords": [
+    "file-lock",
+    "delete-error",
+    "process-info",
+    "cross-platform",
+    "cli"
+  ],
+  "author": "Sai Teja",
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "commander": "^11.1.0"
+  }
+}

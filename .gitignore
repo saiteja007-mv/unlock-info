@@ -1,0 +1,7 @@
+node_modules/
+*.log
+test-temp.txt
+.DS_Store
+*.swp
+*.swo
+*~
