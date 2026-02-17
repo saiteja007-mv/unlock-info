@@ -5,7 +5,8 @@
   "main": "index.js",
   "bin": {
     "unlock-info": "./cli.js",
-    "whatsopen": "./cli.js"
+    "whatsopen": "./cli.js",
+    "windows-diagnostic": "./windows-diagnostic.js"
   },
   "scripts": {
     "test": "node test.js",
