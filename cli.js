@@ -14,7 +14,7 @@ program
   .name('unlock-info')
   .description('Show what processes are using a file/folder')
   .version('1.0.0')
-  .argument('<path>', 'Path to file or folder')
+  .argument('<path>', 'Path to file or folder (use quotes if path contains spaces)')
   .option('-j, --json', 'Output as JSON')
   .option('-v, --verbose', 'Show detailed information')
   .action(async (targetPath, options) => {
@@ -33,6 +33,13 @@ program
 
     } catch (error) {
       console.error(chalk.red(`\n❌ Error: ${error.message}\n`));
+      
+      // Check if it might be a space issue
+      if (error.message.includes('does not exist') && process.argv.length > 4) {
+        console.error(chalk.yellow('💡 Hint: If your path contains spaces, wrap it in quotes:'));
+        console.error(chalk.gray(`   Example: unlock-info "D:\\Apps\\Data Generator"\n`));
+      }
+      
       process.exit(1);
     }
   });
